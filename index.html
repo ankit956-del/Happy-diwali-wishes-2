@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दीपावली की शुभकामनाएं</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .header {
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        .gif-container {
+            margin: 15px auto;
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.7);
+            border: 3px solid #ffcc00;
+        }
+        
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .personal-message {
+            font-size: 1.3rem;
+            color: #ffcc00;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .input-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        button {
+            background: #ffcc00;
+            color: #333;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #ffd633;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        
+        .copy-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .copy-btn:hover {
+            background: #45a049;
+        }
+        
+        .share-link {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .share-link input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ffcc00;
+            animation: firework-animation 1.8s ease-out forwards;
+        }
+        
+        @keyframes firework-animation {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+        
+        .diya {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            background: #ff9900;
+            border-radius: 50%;
+            box-shadow: 0 0 25px #ff9900;
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 25px #ff9900;
+            }
+            50% {
+                opacity: 0.7;
+                box-shadow: 0 0 15px #ff9900;
+            }
+        }
+        
+        .rangoli {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 20px;
+            background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.7;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gif-container {
+                width: 260px;
+                height: 260px;
+            }
+            
+            .message {
+                font-size: 1rem;
+                padding: 12px;
+            }
+            
+            .input-section {
+                padding: 12px;
+            }
+            
+            .personal-message {
+                font-size: 1.1rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    <div class="rangoli"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>दीपावली की हार्दिक शुभकामनाएं</h1>
+            <p class="subtitle">दीपों का त्योहार आपके जीवन में खुशियाँ, समृद्धि और सफलता लेकर आए</p>
+        </div>
+        
+        <div class="gif-container">
+            <!-- Your Lakshmi GIF -->
+            <img src="https://github.com/ankit956-del/Laxmi/blob/6a10a4872c4903f9a64503f02430b8c3f30cefaf/laxmi.gif.gif?raw=true" alt="लक्ष्मी जी की छवि">
+        </div>
+        
+        <div class="message">
+            <p>इस दीपावली पर माँ लक्ष्मी आपके घर में धन, समृद्धि और सुख-शांति लेकर आएं।</p>
+            
+            <!-- Personalized message will appear here when someone opens a shared link -->
+            <div id="personalMessage" class="personal-message" style="display: none;"></div>
+        </div>
+        
+        <!-- Original input section for the first user -->
+        <div class="input-section" id="originalInputSection">
+            <h2>अपनी शुभकामना बनाएं</h2>
+            <input type="text" id="nameInput" placeholder="अपना नाम लिखें">
+            
+            <div class="button-group">
+                <button id="whatsappBtn" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> WhatsApp पर शेयर करें
+                </button>
+                <button id="copyBtn" class="copy-btn" style="display: none;">लिंक कॉपी करें</button>
+            </div>
+            
+            <div class="share-link" id="shareLink">
+                <p>या इस लिंक को कॉपी करके शेयर करें:</p>
+                <input type="text" id="generatedLink" readonly>
+            </div>
+        </div>
+        
+        <!-- New input section for users who received the link -->
+        <div class="input-section" id="receivedInputSection" style="display: none;">
+            <h2>आपको भी शुभकामना भेजने का मौका</h2>
+            <p style="margin-bottom: 15px;">अपना नाम लिखें और अपने दोस्तों और परिवार के साथ दीपावली की शुभकामनाएं शेयर करें</p>
+            <input type="text" id="receivedNameInput" placeholder="अपना नाम लिखें">
+            
+            <div class="button-group">
+                <button id="receivedWhatsappBtn" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> WhatsApp पर शेयर करें
+                </button>
+                <button id="receivedCopyBtn" class="copy-btn" style="display: none;">लिंक कॉपी करें</button>
+            </div>
+            
+            <div class="share-link" id="receivedShareLink">
+                <p>या इस लिंक को कॉपी करके शेयर करें:</p>
+                <input type="text" id="receivedGeneratedLink" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('nameInput');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const shareLink = document.getElementById('shareLink');
+            const generatedLink = document.getElementById('generatedLink');
+            const fireworks = document.getElementById('fireworks');
+            const personalMessage = document.getElementById('personalMessage');
+            
+            // New elements for the received link section
+            const originalInputSection = document.getElementById('originalInputSection');
+            const receivedInputSection = document.getElementById('receivedInputSection');
+            const receivedNameInput = document.getElementById('receivedNameInput');
+            const receivedWhatsappBtn = document.getElementById('receivedWhatsappBtn');
+            const receivedCopyBtn = document.getElementById('receivedCopyBtn');
+            const receivedShareLink = document.getElementById('receivedShareLink');
+            const receivedGeneratedLink = document.getElementById('receivedGeneratedLink');
+            
+            // Create enhanced fireworks animation
+            function createFireworks() {
+                for (let i = 0; i < 80; i++) {
+                    setTimeout(() => {
+                        const firework = document.createElement('div');
+                        firework.classList.add('firework');
+                        
+                        // Random position
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        
+                        // Random target position with larger spread
+                        const tx = (Math.random() - 0.5) * 300;
+                        const ty = (Math.random() - 0.5) * 300;
+                        
+                        firework.style.left = `${x}px`;
+                        firework.style.top = `${y}px`;
+                        firework.style.setProperty('--tx', `${tx}px`);
+                        firework.style.setProperty('--ty', `${ty}px`);
+                        
+                        // Random color with more variety
+                        const colors = ['#ffcc00', '#ff9900', '#ff6600', '#ff3300', '#ff0066', '#cc00ff', '#00ccff'];
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        firework.style.background = color;
+                        firework.style.boxShadow = `0 0 15px ${color}`;
+                        
+                        // Random size for variety
+                        const size = 4 + Math.random() * 8;
+                        firework.style.width = `${size}px`;
+                        firework.style.height = `${size}px`;
+                        
+                        fireworks.appendChild(firework);
+                        
+                        // Remove after animation
+                        setTimeout(() => {
+                            if (firework.parentNode) {
+                                firework.parentNode.removeChild(firework);
+                            }
+                        }, 1800);
+                    }, i * 50);
+                }
+            }
+            
+            // Create diya lights
+            function createDiyas() {
+                for (let i = 0; i < 12; i++) {
+                    const diya = document.createElement('div');
+                    diya.classList.add('diya');
+                    
+                    // Random position
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    
+                    diya.style.left = `${x}px`;
+                    diya.style.top = `${y}px`;
+                    
+                    // Random size
+                    const size = 25 + Math.random() * 35;
+                    diya.style.width = `${size}px`;
+                    diya.style.height = `${size}px`;
+                    
+                    document.body.appendChild(diya);
+                }
+            }
+            
+            // Initialize animations
+            createFireworks();
+            createDiyas();
+            
+            // Repeat fireworks more frequently
+            setInterval(createFireworks, 2000);
+            
+            // WhatsApp Share Function for original user
+            whatsappBtn.addEventListener('click', function() {
+                const name = nameInput.value.trim();
+                
+                if (name === '') {
+                    alert('कृपया अपना नाम लिखें');
+                    return;
+                }
+                
+                // Create URL with name parameter
+                const baseUrl = window.location.href.split('?')[0];
+                const greetingUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                
+                // Create WhatsApp message
+                const message = `*${name} के ओर से दीपावली की हार्दिक शुभकामनाएं!* 🪔✨\n\nइस पावन अवसर पर आपको और आपके परिवार को दीपावली की ढेर सारी शुभकामनाएं। माँ लक्ष्मी की कृपा आप पर सदैव बनी रहे।\n\nअपनी शुभकामना देखने के लिए यहाँ क्लिक करें: ${greetingUrl}`;
+                
+                // Encode message for WhatsApp URL
+                const encodedMessage = encodeURIComponent(message);
+                
+                // Create WhatsApp share URL
+                const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+                
+                // Also show the copy link option as backup
+                generatedLink.value = greetingUrl;
+                shareLink.style.display = 'block';
+                copyBtn.style.display = 'inline-block';
+            });
+            
+            // WhatsApp Share Function for users who received the link
+            receivedWhatsappBtn.addEventListener('click', function() {
+                const name = receivedNameInput.value.trim();
+                
+                if (name === '') {
+                    alert('कृपया अपना नाम लिखें');
+                    return;
+                }
+                
+                // Create URL with name parameter
+                const baseUrl = window.location.href.split('?')[0];
+                const greetingUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                
+                // Create WhatsApp message
+                const message = `*${name} के ओर से दीपावली की हार्दिक शुभकामनाएं!* 🪔✨\n\nइस पावन अवसर पर आपको और आपके परिवार को दीपावली की ढेर सारी शुभकामनाएं। माँ लक्ष्मी की कृपा आप पर सदैव बनी रहे।\n\nअपनी शुभकामना देखने के लिए यहाँ क्लिक करें: ${greetingUrl}`;
+                
+                // Encode message for WhatsApp URL
+                const encodedMessage = encodeURIComponent(message);
+                
+                // Create WhatsApp share URL
+                const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+                
+                // Also show the copy link option as backup
+                receivedGeneratedLink.value = greetingUrl;
+                receivedShareLink.style.display = 'block';
+                receivedCopyBtn.style.display = 'inline-block';
+            });
+            
+            // Copy link to clipboard for original user
+            copyBtn.addEventListener('click', function() {
+                generatedLink.select();
+                document.execCommand('copy');
+                
+                // Change button text temporarily
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'कॉपी हो गया!';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 2000);
+            });
+            
+            // Copy link to clipboard for users who received the link
+            receivedCopyBtn.addEventListener('click', function() {
+                receivedGeneratedLink.select();
+                document.execCommand('copy');
+                
+                // Change button text temporarily
+                const originalText = receivedCopyBtn.textContent;
+                receivedCopyBtn.textContent = 'कॉपी हो गया!';
+                
+                setTimeout(() => {
+                    receivedCopyBtn.textContent = originalText;
+                }, 2000);
+            });
+            
+            // Check if URL has name parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const from = urlParams.get('from');
+            
+            if (from) {
+                // Show personalized greeting in the exact format requested
+                personalMessage.textContent = `${decodeURIComponent(from)} के ओर से दीपावली की हार्दिक शुभकामनाएं`;
+                personalMessage.style.display = 'block';
+                
+                // Hide the original input section
+                originalInputSection.style.display = 'none';
+                
+                // Show the new input section for users who received the link
+                receivedInputSection.style.display = 'block';
+                
+                // Change the main message
+                document.querySelector('.message p').textContent = "इस पावन अवसर पर आपको और आपके परिवार को दीपावली की ढेर सारी शुभकामनाएं। माँ लक्ष्मी की कृपा आप पर सदैव बनी रहे।";
+            }
+        });
+    </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '33c6a70e967821d9dbf79435f2870daa',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/33c6a70e967821d9dbf79435f2870daa/invoke.js"></script>
